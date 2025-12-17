@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Authentic 90s Mac palette - warmer, more muted, nostalgic */
+:root {
+  --background: #f0f0f0;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8e8;
+  --secondary-foreground: #1a1a1a;
+  --muted: #d4d4d4;
+  --muted-foreground: #666666;
+  --accent: #0066cc;
+  --accent-foreground: #ffffff;
+  --destructive: #cc0000;
+  --destructive-foreground: #ffffff;
+  --border: #999999;
+  --input: #ffffff;
+  --ring: #0066cc;
+  --radius: 0px;
+
+  /* Classic Mac OS colors */
+  --mac-window-bg: #dddddd;
+  --mac-title-bar: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  --mac-button: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  --mac-shadow: #666666;
+  --mac-highlight: #ffffff;
+}
+
+.dark {
+  --background: oklch(0.15 0.02 260);
+  --foreground: oklch(0.95 0.01 90);
+  --card: oklch(0.18 0.02 260);
+  --card-foreground: oklch(0.95 0.01 90);
+  --popover: oklch(0.18 0.02 260);
+  --popover-foreground: oklch(0.95 0.01 90);
+  --primary: oklch(0.95 0.01 90);
+  --primary-foreground: oklch(0.15 0.02 260);
+  --secondary: oklch(0.25 0.02 260);
+  --secondary-foreground: oklch(0.95 0.01 90);
+  --muted: oklch(0.25 0.02 260);
+  --muted-foreground: oklch(0.65 0.02 260);
+  --accent: oklch(0.65 0.18 145);
+  --accent-foreground: oklch(0.95 0.01 90);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.3 0.02 260);
+  --input: oklch(0.25 0.02 260);
+  --ring: oklch(0.65 0.18 145);
+  --chart-1: oklch(0.65 0.2 30);
+  --chart-2: oklch(0.65 0.2 145);
+  --chart-3: oklch(0.65 0.2 260);
+  --chart-4: oklch(0.75 0.2 60);
+  --chart-5: oklch(0.6 0.2 310);
+  --sidebar: oklch(0.18 0.02 260);
+  --sidebar-foreground: oklch(0.95 0.01 90);
+  --sidebar-primary: oklch(0.65 0.18 145);
+  --sidebar-primary-foreground: oklch(0.95 0.01 90);
+  --sidebar-accent: oklch(0.25 0.02 260);
+  --sidebar-accent-foreground: oklch(0.95 0.01 90);
+  --sidebar-border: oklch(0.3 0.02 260);
+  --sidebar-ring: oklch(0.65 0.18 145);
+}
+
+@theme inline {
+  --font-sans: "Chicago", "Geneva", system-ui, sans-serif;
+  --font-mono: "Monaco", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Retro pixelated scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  border: 1px solid var(--border);
+}
+
+/* Classic Mac window styling */
+.mac-window {
+  background: var(--mac-window-bg);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--mac-shadow), inset -1px -1px 0 var(--mac-shadow), inset 1px 1px 0 var(--mac-highlight);
+}
+
+.mac-button {
+  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  border: 2px outset #dddddd;
+  padding: 4px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mac-button:active {
+  border-style: inset;
+  background: linear-gradient(180deg, #cccccc 0%, #ffffff 100%);
+}
+
+/* Pixelated image effect on hover */
+.pixel-hover {
+  transition: filter 0.3s ease;
+}
+
+.pixel-hover:hover {
+  filter: contrast(1.1);
+}
