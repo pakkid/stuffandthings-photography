@@ -1,7 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail, Instagram, Twitter } from "lucide-react"
+import { FaInstagram } from "react-icons/fa6";
+import { IoIosMail } from "react-icons/io";
 
 export function Footer() {
   return (
@@ -34,11 +35,11 @@ export function Footer() {
                 target="_blank"
                 className="mac-button inline-flex items-center justify-center gap-2 text-[11px] md:text-xs"
               >
-                <Mail size={12} />
+                <IoIosMail size={18} />
                 Email
               </a>
               <a href="https://instagram.com/le_snakey/" target="_blank" className="mac-button inline-flex items-center justify-center gap-2 text-[11px] md:text-xs">
-                <Instagram size={12} />
+                <FaInstagram size={16} />
                 Instagram
               </a>
             </div>
