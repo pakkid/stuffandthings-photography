@@ -5,15 +5,15 @@ import { motion, AnimatePresence } from "framer-motion"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 
 const photos = [
-  { src: "/black-and-white-film-portrait.png", title: "Portrait I" },
-  { src: "/vintage-travel-photography-city.jpg", title: "City Walk" },
-  { src: "/nature-photography-flowers-macro.jpg", title: "Spring" },
-  { src: "/architecture-photography-geometric.jpg", title: "Lines" },
-  { src: "/street-photography-candid.jpg", title: "Moment" },
-  { src: "/majestic-mountain-vista.png", title: "Summit" },
-  { src: "/documentary-photography-everyday.jpg", title: "Daily" },
-  { src: "/abstract-photography-light-shadows.jpg", title: "Light" },
-  { src: "/coastal-photography-ocean-waves.jpg", title: "Waves" },
+  { src: "/Photos/photo-001.jpg", title: "30s, ISO 2500, 24mm, ƒ/1.78" },
+  { src: "/Photos/photo-002.jpg", title: "1/5618s, ISO 80, 24mm, ƒ/1.78" },
+  { src: "/Photos/photo-003.jpg", title: "Yeah, I don't even know. Cooked." },
+  { src: "/Photos/photo-004.jpg", title: "30s, ISO 1600, 24mm, ƒ/1.78" },
+  { src: "/Photos/photo-007.jpg", title: "1/42s, ISO 250, 24mm, ƒ/1.78" },
+  { src: "/Photos/photo-008.jpg", title: "1/500s, ISO 100, 108mm, ƒ/2.8" },
+  { src: "/Photos/photo-009.jpg", title: "1/521s, ISO 80, 24mm, ƒ/1.78" },
+  { src: "/Photos/photo-010.jpg", title: "1/477s, ISO 50, 120mm, ƒ/2.8" },
+  { src: "/Photos/photo-011.jpg", title: "1/13158s, ISO 32, 120mm, ƒ/2.8" },
 ]
 
 export function PhotoGrid() {

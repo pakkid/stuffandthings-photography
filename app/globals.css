@@ -134,6 +134,16 @@ html {
   border: 1px solid var(--border);
 }
 
+/* Hide scrollbars where needed */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Classic Mac window styling */
 .mac-window {
   background: var(--mac-window-bg);

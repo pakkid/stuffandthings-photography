@@ -19,6 +19,8 @@ export function MenuBar({ onShutdown, onRestart, onSleep }: MenuBarProps) {
   const [activeMenu, setActiveMenu] = useState<MenuType>(null)
   const [showAboutDialog, setShowAboutDialog] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const emptyTrashAudioRef = useRef<HTMLAudioElement | null>(null)
+  const ejectDiskAudioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
     const interval = setInterval(() => setTime(new Date()), 60000)
@@ -33,6 +35,19 @@ export function MenuBar({ onShutdown, onRestart, onSleep }: MenuBarProps) {
     }
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
+
+  useEffect(() => {
+    emptyTrashAudioRef.current = new Audio("/Sounds/empty_trash.mp3")
+    emptyTrashAudioRef.current.volume = 1
+
+    ejectDiskAudioRef.current = new Audio("/Sounds/eject_disk.mp3")
+    ejectDiskAudioRef.current.volume = 0.3
+
+    return () => {
+      emptyTrashAudioRef.current?.pause()
+      ejectDiskAudioRef.current?.pause()
+    }
   }, [])
 
   const toggleMenu = (menu: MenuType) => {
@@ -116,12 +131,22 @@ export function MenuBar({ onShutdown, onRestart, onSleep }: MenuBarProps) {
   }
 
   const handleEmptyTrash = () => {
-    alert("Trash has been emptied!")
+    if (emptyTrashAudioRef.current) {
+      emptyTrashAudioRef.current.currentTime = 0
+      emptyTrashAudioRef.current.play().catch(() => {
+        // Audio autoplay blocked - that's okay
+      })
+    }
     setActiveMenu(null)
   }
 
   const handleEjectDisk = () => {
-    alert("No disk to eject!")
+    if (ejectDiskAudioRef.current) {
+      ejectDiskAudioRef.current.currentTime = 0
+      ejectDiskAudioRef.current.play().catch(() => {
+        // Audio autoplay blocked - that's okay
+      })
+    }
     setActiveMenu(null)
   }
 
@@ -379,7 +404,7 @@ export function MenuBar({ onShutdown, onRestart, onSleep }: MenuBarProps) {
 
         <div className="flex items-center gap-2">
           <span className="text-[10px] md:text-xs">
-            {time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+            {time.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
           </span>
 
           <button onClick={() => toggleMenu("mobile")} className="md:hidden p-1 hover:bg-black hover:text-white">

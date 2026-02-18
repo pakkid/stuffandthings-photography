@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
+import { preloadAssets, type PreloadProgress } from "@/lib/asset-preloader"
 
 export function BootScreen({ onBootComplete, skipPowerButton = false }: { onBootComplete: () => void; skipPowerButton?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [isPowerOn, setIsPowerOn] = useState(skipPowerButton ? true : false)
   const [showHappyMac, setShowHappyMac] = useState(false)
   const [showProgressBar, setShowProgressBar] = useState(false)
+  const [preloadProgress, setPreloadProgress] = useState<PreloadProgress>({ loaded: 0, total: 0, percentage: 0 })
   // Auto-start boot sequence on restart (skip power button)
   useEffect(() => {
     if (skipPowerButton) {
@@ -19,11 +21,17 @@ export function BootScreen({ onBootComplete, skipPowerButton = false }: { onBoot
       // Reset states when powered off
       setShowHappyMac(false)
       setShowProgressBar(false)
+      setPreloadProgress({ loaded: 0, total: 0, percentage: 0 })
       return
     }
 
+    // Start preloading assets immediately
+    preloadAssets(setPreloadProgress).catch(() => {
+      // Continue boot even if preloading fails
+    })
+
     // Create audio element
-    audioRef.current = new Audio("/mac-startup.mp3")
+    audioRef.current = new Audio("/Sounds/mac_startup.mp3")
     audioRef.current.volume = 0.5
 
     // Show happy mac after initial delay
@@ -56,21 +64,16 @@ export function BootScreen({ onBootComplete, skipPowerButton = false }: { onBoot
       {!isPowerOn ? (
         // Power button screen
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center gap-8">
-          <div className="w-32 h-40 md:w-40 md:h-48 bg-[#f0f0f0] border-4 border-[#1a1a1a] flex flex-col items-center justify-center rounded-lg shadow-lg">
-            {/* Screen */}
-            <div className="w-20 h-14 md:w-24 md:h-16 bg-[#1a1a1a] mb-6 rounded" />
-            {/* Power button */}
             <button
               onClick={() => setIsPowerOn(true)}
-              className="hover:opacity-80 transition-opacity active:scale-95"
+              className="w-32 h-32 md:w-40 md:h-40 bg-gray-400 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity active:scale-95 cursor-pointer"
             >
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="md:w-12 md:h-12">
-                {/* Power icon */}
-                <circle cx="20" cy="22" r="12" stroke="#1a1a1a" strokeWidth="2" fill="none" />
-                <line x1="20" y1="4" x2="20" y2="18" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+            <svg width="80" height="80" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Power icon */}
+              <circle cx="20" cy="22" r="12" stroke="#ff0000" strokeWidth="2" fill="none" />
+              <line x1="20" y1="4" x2="20" y2="18" stroke="#ff0000" strokeWidth="2" strokeLinecap="round" />
+            </svg>
             </button>
-          </div>
           <p className="text-[#f0f0f0] text-sm md:text-base font-mono">Click to power on</p>
         </motion.div>
       ) : (
@@ -98,11 +101,13 @@ export function BootScreen({ onBootComplete, skipPowerButton = false }: { onBoot
                 <motion.div
                   className="h-full bg-gradient-to-r from-[#666666] to-[#888888]"
                   initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
+                  animate={{ width: `${Math.max(preloadProgress.percentage, 5)}%` }}
                   transition={{ duration: 1.8, ease: "linear" }}
                 />
               </div>
-              <p className="text-[#f0f0f0] text-[10px] md:text-xs text-center mt-2 font-mono">Starting up...</p>
+              <p className="text-[#f0f0f0] text-[10px] md:text-xs text-center mt-2 font-mono">
+                {preloadProgress.total > 0 ? `Loading... ${preloadProgress.percentage}%` : "Starting up..."}
+              </p>
             </motion.div>
           )}
         </>

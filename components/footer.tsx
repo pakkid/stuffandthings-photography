@@ -54,7 +54,7 @@ export function Footer() {
             </div>
 
             <p className="text-[9px] md:text-[10px] text-muted-foreground mt-3 md:mt-4">
-              © 2025 My Photography. Made with nostalgia.
+              © {new Date().getFullYear()} My Photography. Made with nostalgia.
             </p>
           </div>
         </motion.div>

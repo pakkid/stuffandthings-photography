@@ -7,13 +7,13 @@ export function WelcomeSection() {
   return (
     <section className="min-h-screen pt-10 md:pt-6 flex items-center justify-center relative overflow-hidden px-4">
       {/* Dotted background pattern */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `radial-gradient(circle, #999999 1px, transparent 1px)`,
-          backgroundSize: "16px 16px",
-        }}
-      />
+        <div
+          className="absolute inset-0 opacity-20 -z-10"
+          style={{
+            backgroundImage: `radial-gradient(circle, #999999 1px, transparent 1px)`,
+            backgroundSize: "16px 16px",
+          }}
+        />
 
       <motion.div
         className="mac-window max-w-2xl w-full"

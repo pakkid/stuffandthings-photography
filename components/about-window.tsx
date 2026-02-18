@@ -29,11 +29,11 @@ export function AboutWindow() {
               <div className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center sm:items-start">
                 {/* Avatar */}
                 <div className="w-20 h-20 md:w-24 md:h-24 bg-[#eeeeee] border-2 border-[#999999] flex items-center justify-center shrink-0 overflow-hidden">
-                  <img src="/profile.jpg" className="w-full h-full object-cover" />
+                  <img src="/profile_683x512.jpg" className="w-full h-full object-cover" />
                 </div>
 
                 <div className="flex-1 text-center sm:text-left">
-                  <h2 className="text-lg md:text-xl font-bold mb-2">Hello, I'm a photographer.</h2>
+                  <h2 className="text-lg md:text-xl font-bold mb-2">Hello, I'm Pakkid.</h2>
                   <p className="text-xs md:text-sm text-muted-foreground leading-relaxed mb-4">
                     I've been capturing moments since I picked up my first camera. There's something magical about
                     freezing time and sharing the way I see the world. This site is my personal archive - a journey

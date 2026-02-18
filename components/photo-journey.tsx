@@ -5,29 +5,29 @@ import { motion, useScroll, useTransform } from "framer-motion"
 
 const journeyPhotos = [
   {
-    src: "/vintage-film-photography-landscape-mountains-sunri.jpg",
-    caption: "Where it all began",
-    year: "2019",
+    src: "/Photos/photo-014.jpg",
+    caption: "30.0s, ISO 2500, 24mm, ƒ/1.78",
+    year: "2025",
   },
   {
-    src: "/nostalgic-street-photography-rainy-day-urban.jpg",
-    caption: "Finding stories in the streets",
-    year: "2020",
+    src: "/Photos/photo-005.jpg",
+    caption: "1/60s, ISO 640, 120mm, ƒ/2.8",
+    year: "2025",
   },
   {
-    src: "/intimate-portrait-photography-natural-light.jpg",
-    caption: "The people I've met",
-    year: "2021",
+    src: "/Photos/photo-006.jpg",
+    caption: "1/99s, ISO 80, 120mm, ƒ/2.8",
+    year: "2025",
   },
   {
-    src: "/ethereal-nature-photography-foggy-forest.jpg",
-    caption: "Nature's quiet moments",
-    year: "2022",
+    src: "/Photos/photo-012.jpg",
+    caption: "1/1048s, ISO 50, 121mm, ƒ/2.8",
+    year: "2025",
   },
   {
-    src: "/travel-photography-coastal-sunset-film-grain.jpg",
-    caption: "Chasing light everywhere",
-    year: "2023",
+    src: "/Photos/photo-013.jpg",
+    caption: "1/13158s, ISO 40, 120mm, ƒ/2.8",
+    year: "2025",
   },
 ]
 
